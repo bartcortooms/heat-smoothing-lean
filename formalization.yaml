@@ -1,0 +1,136 @@
+version: "v0.4"
+project:
+  name: "Almost linear heat smoothing on the Hamming cube for exponents at least two"
+  description: >-
+    On the uniform Hamming cube, consider a function whose Walsh coefficients
+    of order less than d vanish. For every finite real p at least two, the
+    heat semigroup contracts its Lᵖ norm by at least the exponential rate
+    (p−1)d / (256 p² (1+floor(log₂ d))²), with prefactor one. The same
+    coefficient bounds the norm of the positive generator from below.
+    Both inequalities hold for real inner product space values. For real
+    scalars there is also a lower bound for the pairing of the generator
+    with the signed (p−1)-st power of the input.
+  authors: ["Bart Cortooms"]
+  responsible_maintainers: ["Bart Cortooms"]
+  license: Apache-2.0
+
+# Palomar defaults to substantive-development for an ordinary proof repository.
+classification:
+  arxiv: [math.FA, math.PR]
+  msc2020: [46E30, 60E15]
+
+sources:
+  - title: "Almost linear heat smoothing on the Hamming cube for exponents at least two"
+    authors: ["Bart Cortooms"]
+    type: original-proof
+    relationship: other
+    location: "https://github.com/bartcortooms/math-papers/blob/d81e523fa68418adc66523a182347d0db10e14bd/heat-smoothing/heat.pdf"
+    note: >-
+      Theorem 1, equations (1) and (2), and the proof in sections 1–5.
+      The manuscript accompanies the original formalization in which the result
+      was first presented. This repository ports that development. Priority has
+      not been independently established.
+    license: CC-BY-4.0
+    author_endorsement: participated
+
+related_formalizations:
+  - id: "https://github.com/bartcortooms/math-papers/tree/d81e523fa68418adc66523a182347d0db10e14bd/heat-smoothing"
+    relationship: builds-on
+    note: >-
+      The same author's Lean 4.28.0 development for this result. This repository
+      contains the ported proofs, adds direct norm and integral bridges and
+      separates the statement from its solution for comparison.
+
+status:
+  scope: >-
+    Five compared statements on the uniform finite cube, with d ≥ 1 and
+    2 ≤ p < ∞. The vector results use real inner product spaces without a
+    completeness restriction. The pairing is scalar only. The internal
+    small-time theorem and the abstract coordinate model are outside the
+    comparison. No general product-measure theorem is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3-Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents used local Lean, mathlib, shell tools, numerical experiments
+        and separate proof reviews. Codex performed the module port, adapted
+        the proof scripts and wrote the statement-to-proof bridges.
+      prompting_notes: >-
+        Bart Cortooms set the research goal, chose which results to pursue and
+        publish, and requested a machine-checked proof. He did not write the
+        proofs or select the statements. The five statements compared here were
+        proposed by a separate AI review session and passed to the proving agent
+        unchanged.
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A separate review session with no part in the proof search. It commissioned
+        independent referee reads of the written proofs, replayed the Lean
+        development from clean directories, checked the citations against the
+        sources, wrote the paper from the proving agent's notes and proposed the
+        statements to be compared.
+      prompting_notes: >-
+        The author asked for review, verification and preparation for publication,
+        and decided what was published.
+  notes: >-
+    AI systems produced most of the proofs, Lean formalization and prose
+    under the author's direction. The first entry describes the proof search,
+    formalization and this port; the second describes review and writing. The
+    complete model inventory and costs for the earlier work were not recorded.
+
+fidelity:
+  divergences: >-
+    The paper also states the vector pairing. Only the real scalar pairing
+    is compared. Complex Hilbert spaces may be treated by restriction of
+    scalars, without a separate complex declaration. For d larger than n the
+    tail condition forces zero. The internal energy estimate is non-strict.
+    Finite rotation averages replace Gaussian projection. The alternative
+    proof and upper bounds in sections 6–7 are not formalized.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Independent AI readers of the paper proofs"]
+  notes: >-
+    The paper records separate AI reviews of the original proofs. This port
+    has author-directed automation and local mechanical checks. No independent
+    human peer review of the statement alignment or priority is claimed.
+
+alignment:
+  namespace: HeatSmoothing
+  statements:
+    - source: "Theorem 1, equation (2)"
+      lean: HeatSmoothing.MathlibHeatBound
+      module: Solution
+      status: proved
+      note: "Heat decay in the uniform real Lᵖ norm."
+    - source: "Theorem 1, equation (2)"
+      lean: HeatSmoothing.GeneratorBound
+      module: Solution
+      status: proved
+      note: "Lower estimate for the norm of the scalar generator."
+    - source: "Theorem 1, equation (1)"
+      lean: HeatSmoothing.PairingBound
+      module: Solution
+      status: proved
+      note: "Real scalar specialization of the pairing."
+    - source: "Theorem 1, equation (2)"
+      lean: HeatSmoothing.HilbertHeatBound
+      module: Solution
+      status: proved
+      note: "Heat decay in real inner product spaces."
+    - source: "Theorem 1, equation (2)"
+      lean: HeatSmoothing.HilbertGeneratorBound
+      module: Solution
+      status: proved
+      note: "Generator norm lower estimate in real inner product spaces."
+
+acknowledgements: >-
+  Bart Cortooms (ORCID 0009-0008-6990-7790) is the author and responsible
+  maintainer. The project uses Lean, mathlib and the Palomar starter template.

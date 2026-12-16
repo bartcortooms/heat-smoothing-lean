@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeatSmoothing.MathlibHeatBound",
+    "HeatSmoothing.GeneratorBound",
+    "HeatSmoothing.PairingBound",
+    "HeatSmoothing.HilbertHeatBound",
+    "HeatSmoothing.HilbertGeneratorBound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
