@@ -17,7 +17,7 @@ project:
 # Palomar defaults to substantive-development for an ordinary proof repository.
 classification:
   arxiv: [math.FA, math.PR]
-  msc2020: [46E30, 60E15]
+  msc2020: ["42C10", "46E30", "60E15"]
 
 sources:
   - title: "Almost linear heat smoothing on the Hamming cube for exponents at least two"
