@@ -24,7 +24,7 @@ sources:
     authors: ["Bart Cortooms"]
     type: original-proof
     relationship: other
-    location: "https://github.com/bartcortooms/math-papers/blob/d81e523fa68418adc66523a182347d0db10e14bd/heat-smoothing/heat.pdf"
+    location: "https://github.com/bartcortooms/math-papers/blob/731caadec997c029ed3d4bda8adadfd690a7a7b6/heat-smoothing/heat.pdf"
     note: >-
       Theorem 1, equations (1) and (2), and the proof in sections 1–5.
       The manuscript accompanies the original formalization in which the result
